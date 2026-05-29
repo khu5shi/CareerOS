@@ -7,7 +7,7 @@ import {
 import { useAppDispatch, useAppSelector } from "@/store";
 import { toggleTheme } from "@/store/slices/uiSlice";
 import { logout } from "@/store/slices/authSlice";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { setQuery } from "@/store/slices/applicationsSlice";
@@ -26,7 +26,10 @@ const nav = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
   const theme = useAppSelector(s => s.ui.theme);
-  const user = useAppSelector(s => s.auth.user);
+  const userState = useAppSelector(s => s.auth.user);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  const user = hydrated ? userState : null;
   const location = useLocation();
 
   useEffect(() => {
