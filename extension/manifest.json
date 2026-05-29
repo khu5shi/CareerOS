@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "CareerOS — Track This Job",
+  "version": "1.0.0",
+  "description": "Save jobs from LinkedIn, Indeed, Naukri, Wellfound, and Internshala into CareerOS with one click.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://*.indeed.com/*",
+    "https://www.naukri.com/*",
+    "https://wellfound.com/*",
+    "https://*.internshala.com/*"
+  ],
+  "action": {
+    "default_title": "Track this job in CareerOS",
+    "default_popup": "popup.html"
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://*.indeed.com/viewjob*",
+        "https://www.naukri.com/job-listings-*",
+        "https://wellfound.com/jobs/*",
+        "https://*.internshala.com/internship/*",
+        "https://*.internshala.com/job/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "48": "icon.png", "128": "icon.png" }
+}
