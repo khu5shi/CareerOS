@@ -2,14 +2,11 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface UI { theme: "dark" | "light"; sidebarOpen: boolean; }
 
-const initialTheme = (): "dark" | "light" => {
-  if (typeof window === "undefined") return "dark";
-  return (localStorage.getItem("careeros_theme") as "dark" | "light") ?? "dark";
-};
-
+// Always start "dark" on SSR + first client render to avoid hydration mismatch.
+// AppShell hydrates the persisted theme from localStorage after mount.
 const slice = createSlice({
   name: "ui",
-  initialState: { theme: initialTheme(), sidebarOpen: true } as UI,
+  initialState: { theme: "dark", sidebarOpen: true } as UI,
   reducers: {
     toggleTheme(state) {
       state.theme = state.theme === "dark" ? "light" : "dark";
