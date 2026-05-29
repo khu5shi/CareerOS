@@ -51,7 +51,7 @@ function Apps() {
       </div>
 
       <motion.div layout className="rounded-xl border border-border bg-card overflow-hidden">
-        <div className="grid grid-cols-12 px-5 py-2.5 text-xs font-medium text-muted-foreground uppercase tracking-wider bg-secondary/30 border-b border-border">
+        <div className="hidden md:grid grid-cols-12 px-5 py-2.5 text-xs font-medium text-muted-foreground uppercase tracking-wider bg-secondary/30 border-b border-border">
           <div className="col-span-3">Company / Role</div>
           <div className="col-span-2">Source</div>
           <div className="col-span-2">Location</div>
@@ -61,19 +61,19 @@ function Apps() {
         </div>
         <div className="divide-y divide-border">
           {filtered.map(a => (
-            <motion.div layout key={a.id} className="grid grid-cols-12 px-5 py-3 items-center text-sm hover:bg-accent/40 group">
-              <div className="col-span-3 flex items-center gap-3 min-w-0">
+            <motion.div layout key={a.id} className="grid grid-cols-12 gap-y-2 px-4 md:px-5 py-3 items-center text-sm hover:bg-accent/40 group">
+              <div className="col-span-8 md:col-span-3 flex items-center gap-3 min-w-0">
                 <div className="size-8 rounded-md bg-accent grid place-items-center font-mono text-xs shrink-0">{a.company[0]}</div>
                 <div className="min-w-0">
                   <div className="font-medium truncate">{a.company}</div>
                   <div className="text-xs text-muted-foreground truncate">{a.role}</div>
                 </div>
               </div>
-              <div className="col-span-2 text-muted-foreground truncate">{a.source}</div>
-              <div className="col-span-2 text-muted-foreground truncate">{a.location}</div>
-              <div className="col-span-1 text-muted-foreground tabular-nums">{a.salary}</div>
-              <div className="col-span-2 text-muted-foreground">{format(new Date(a.appliedAt), "MMM d, yyyy")}</div>
-              <div className="col-span-2 flex items-center justify-end gap-2">
+              <div className="hidden md:block col-span-2 text-muted-foreground truncate">{a.source}</div>
+              <div className="hidden lg:block md:col-span-2 text-muted-foreground truncate">{a.location}</div>
+              <div className="hidden lg:block md:col-span-1 text-muted-foreground tabular-nums">{a.salary}</div>
+              <div className="hidden md:block col-span-2 text-muted-foreground">{format(new Date(a.appliedAt), "MMM d, yyyy")}</div>
+              <div className="col-span-4 md:col-span-2 flex items-center justify-end gap-1 md:gap-2">
                 <Select value={a.status} onValueChange={(v) => dispatch(updateStatus({ id: a.id, status: v as AppStatus }))}>
                   <SelectTrigger className="w-auto h-7 px-2 border-0 bg-transparent shadow-none">
                     <StatusBadge status={a.status} />
@@ -82,10 +82,16 @@ function Apps() {
                     {STATUSES.map(s => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}
                   </SelectContent>
                 </Select>
-                {a.jobUrl && <a href={a.jobUrl} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100"><ExternalLink className="size-4" /></a>}
-                <button onClick={() => { dispatch(deleteApplication(a.id)); toast.success("Deleted"); }} className="text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100">
+                {a.jobUrl && <a href={a.jobUrl} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground md:opacity-0 md:group-hover:opacity-100"><ExternalLink className="size-4" /></a>}
+                <button onClick={() => { dispatch(deleteApplication(a.id)); toast.success("Deleted"); }} className="text-muted-foreground hover:text-destructive md:opacity-0 md:group-hover:opacity-100">
                   <Trash2 className="size-4" />
                 </button>
+              </div>
+              <div className="col-span-12 md:hidden text-xs text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 -mt-1">
+                <span>{a.source}</span>
+                <span>{a.location}</span>
+                {a.salary && <span className="tabular-nums">{a.salary}</span>}
+                <span>{format(new Date(a.appliedAt), "MMM d")}</span>
               </div>
             </motion.div>
           ))}
@@ -94,6 +100,7 @@ function Apps() {
           )}
         </div>
       </motion.div>
+
     </div>
   );
 }
