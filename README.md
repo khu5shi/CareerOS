@@ -7,7 +7,7 @@ The operating system for your job hunt. Track applications across the entire pip
 This is a 3-part monorepo:
 
 ```
-/                  → React frontend (this app, runs in preview)
+/                  → React frontend 
 /server            → Express + MongoDB + JWT + Google OAuth + OpenAI backend
 /extension         → Chrome MV3 extension
 ```
