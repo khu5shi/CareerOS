@@ -11,7 +11,9 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { setQuery } from "@/store/slices/applicationsSlice";
+import { setQuery, fetchApplications } from "@/store/slices/applicationsSlice";
+import { fetchResumes } from "@/store/slices/resumesSlice";
+import { fetchReminders } from "@/store/slices/remindersSlice";
 
 const nav = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -88,6 +90,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
+
+  // Initial data load from backend after the app shell mounts.
+  useEffect(() => {
+    dispatch(fetchApplications());
+    dispatch(fetchResumes());
+    dispatch(fetchReminders());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
