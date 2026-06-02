@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useAppDispatch, useAppSelector } from "@/store";
-import { addResume, deleteResume } from "@/store/slices/resumesSlice";
+import { uploadResume, deleteResume } from "@/store/slices/resumesSlice";
 import { Button } from "@/components/ui/button";
 import { FileText, Upload, Trash2 } from "lucide-react";
 import { format } from "date-fns";
@@ -14,11 +14,15 @@ function Resumes() {
   const items = useAppSelector(s => s.resumes.items);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const onPick = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onPick = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
-    dispatch(addResume(f.name, "General"));
-    toast.success(`Uploaded ${f.name}`);
+    try {
+      await dispatch(uploadResume({ file: f, tag: "General" })).unwrap();
+      toast.success(`Uploaded ${f.name}`);
+    } catch (err: any) {
+      toast.error(err?.message || "Upload failed");
+    }
   };
 
   return (

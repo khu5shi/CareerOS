@@ -83,7 +83,7 @@ function Apps() {
                   </SelectContent>
                 </Select>
                 {a.jobUrl && <a href={a.jobUrl} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground md:opacity-0 md:group-hover:opacity-100"><ExternalLink className="size-4" /></a>}
-                <button onClick={() => { dispatch(deleteApplication(a.id)); toast.success("Deleted"); }} className="text-muted-foreground hover:text-destructive md:opacity-0 md:group-hover:opacity-100">
+                <button onClick={async () => { try { await dispatch(deleteApplication(a.id)).unwrap(); toast.success("Deleted"); } catch (e: any) { toast.error(e?.message || "Failed"); } }} className="text-muted-foreground hover:text-destructive md:opacity-0 md:group-hover:opacity-100">
                   <Trash2 className="size-4" />
                 </button>
               </div>
@@ -112,12 +112,16 @@ function NewApplicationDialog() {
     company: "", role: "", salary: "", location: "Remote", source: "LinkedIn",
     status: "applied" as AppStatus, jobUrl: "", description: "", notes: "",
   });
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    dispatch(addApplication(form));
-    toast.success(`Added ${form.company}`);
-    setOpen(false);
-    setForm({ company: "", role: "", salary: "", location: "Remote", source: "LinkedIn", status: "applied", jobUrl: "", description: "", notes: "" });
+    try {
+      await dispatch(addApplication(form)).unwrap();
+      toast.success(`Added ${form.company}`);
+      setOpen(false);
+      setForm({ company: "", role: "", salary: "", location: "Remote", source: "LinkedIn", status: "applied", jobUrl: "", description: "", notes: "" });
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to save");
+    }
   };
   return (
     <Dialog open={open} onOpenChange={setOpen}>
