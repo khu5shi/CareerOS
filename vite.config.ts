@@ -1,6 +1,3 @@
-// @lovable.dev/vite-tanstack-config defaults to Cloudflare Workers.
-// For Vercel we override the nitro preset to `vercel`, which emits
-// `.vercel/output/` in the Build Output API v3 format that Vercel expects.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
@@ -8,6 +5,15 @@ export default defineConfig({
     server: { entry: "server" },
   },
   nitro: {
-    preset: "vercel",
+    preset: "cloudflare-module",
+    output: {
+      dir: "dist",
+      publicDir: "dist/client",
+      serverDir: "dist/server",
+    },
+    cloudflare: {
+      nodeCompat: true,
+      deployConfig: true,
+    },
   },
 });
