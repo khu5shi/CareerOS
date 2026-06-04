@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
   LayoutDashboard, Briefcase, KanbanSquare, BarChart3, FileText, Bell,
@@ -28,6 +28,7 @@ const nav = [
 
 function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const userState = useAppSelector(s => s.auth.user);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
@@ -66,7 +67,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             <div className="text-sm font-medium truncate">{user?.name ?? "Guest"}</div>
             <div className="text-xs text-muted-foreground truncate">{user?.email ?? "guest@careeros.app"}</div>
           </div>
-          <button onClick={() => dispatch(logout())} className="text-muted-foreground hover:text-foreground p-1.5 rounded hover:bg-accent">
+          <button onClick={() => { dispatch(logout()); navigate({ to: "/login", replace: true }); }} className="text-muted-foreground hover:text-foreground p-1.5 rounded hover:bg-accent">
             <LogOut className="size-4" />
           </button>
         </div>
