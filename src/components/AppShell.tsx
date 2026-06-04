@@ -28,6 +28,7 @@ const nav = [
 
 function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const userState = useAppSelector(s => s.auth.user);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
