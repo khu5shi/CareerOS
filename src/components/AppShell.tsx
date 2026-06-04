@@ -67,7 +67,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             <div className="text-sm font-medium truncate">{user?.name ?? "Guest"}</div>
             <div className="text-xs text-muted-foreground truncate">{user?.email ?? "guest@careeros.app"}</div>
           </div>
-          <button onClick={() => dispatch(logout())} className="text-muted-foreground hover:text-foreground p-1.5 rounded hover:bg-accent">
+          <button onClick={() => { dispatch(logout()); navigate({ to: "/login", replace: true }); }} className="text-muted-foreground hover:text-foreground p-1.5 rounded hover:bg-accent">
             <LogOut className="size-4" />
           </button>
         </div>
